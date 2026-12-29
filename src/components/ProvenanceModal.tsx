@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { Box, CheckCircle2, ExternalLink, Layers, ShieldCheck, X } from "lucide-react";
 import type { BasemapMode, LightingMode, OsmSyncState } from "@/lib/types";
+import { withBasePath } from "@/lib/assets";
 import { UNIVERSITY_PROFILE } from "@/data/campus-data";
 import { CAMPUS_MODEL_SLOTS } from "@/data/model-registry";
 
@@ -73,7 +74,7 @@ export function ProvenanceModal({
           <figure className={`overflow-hidden rounded-2xl border ${box}`}>
             <div className="relative h-40 w-full">
               <Image
-                src="/images/og-digital-twin.jpg"
+                src={withBasePath("/images/og-digital-twin.jpg")}
                 alt="Illustrative architectural wireframe digital-twin schematic representing urban textile campus geometry"
                 fill
                 className="object-cover"

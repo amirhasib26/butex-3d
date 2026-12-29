@@ -6,6 +6,7 @@ import type {
   CustomRenderMethodInput,
 } from "maplibre-gl";
 import type { CampusModelSlot, LightingMode } from "./types";
+import { withBasePath } from "./assets";
 import { BUTEX_CENTER } from "@/data/campus-data";
 
 interface SlotRuntime {
@@ -250,7 +251,7 @@ export function createThreeCampusController(
         // Progressively load Blender GLB if configured
         if (slot.glbUrl) {
           gltfLoader.load(
-            slot.glbUrl,
+            withBasePath(slot.glbUrl),
             (gltf) => {
               if (!scene) return;
               if (rt.beaconGroup) {

@@ -7,6 +7,12 @@ An interactive, full-screen architectural 3D digital twin prototype for **Bangla
 ![BUTEX 3D illustrative architectural schematic](public/images/og-digital-twin.jpg)
 *Illustrative digital-twin schematic graphic — not a documentary photograph or surveyed campus plan.*
 
+## Live Demo (GitHub Pages)
+
+`https://amirhasib26.github.io/butex-3d/`
+
+Every push to `main` builds the static export via [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml) and publishes it to GitHub Pages.
+
 ---
 
 ## Features

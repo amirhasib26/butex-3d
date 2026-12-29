@@ -4,6 +4,7 @@ import {
   Noto_Sans_Bengali,
   Space_Grotesk,
 } from "next/font/google";
+import { withBasePath } from "@/lib/assets";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -37,7 +38,7 @@ export const metadata: Metadata = {
       "Full-screen 3D campus exploration experience for Bangladesh University of Textiles (BUTEX), Dhaka, built with Next.js, MapLibre GL JS, and Three.js.",
     images: [
       {
-        url: "/images/og-digital-twin.jpg",
+        url: withBasePath("/images/og-digital-twin.jpg"),
         width: 1408,
         height: 768,
         alt: "BUTEX 3D Digital Twin illustrative architectural schematic",
