@@ -1,0 +1,115 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "name": "BUTEX Verified Anchor Landmarks",
+    "accuracy": "verified-point",
+    "sources": [
+      "Wikipedia GeoHack (23.7604N, 90.4001E)",
+      "Google Open Location Codes (Plus Codes)"
+    ]
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "main-gate",
+        "name": "BUTEX Main Gate",
+        "plusCode": "Q96X+4WX",
+        "category": "gate",
+        "accuracy": "verified-point"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.399859,
+          23.760363
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "central-library",
+        "name": "BUTEX Central Library & E-Library",
+        "plusCode": "QC62+85H",
+        "category": "library",
+        "accuracy": "verified-point"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.400484,
+          23.760813
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "academic-hub",
+        "name": "Academic & Club Complex Anchor",
+        "plusCode": "QC62+78F",
+        "category": "academic",
+        "accuracy": "verified-point"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.400797,
+          23.760688
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "butex-auditorium",
+        "name": "BUTEX Auditorium",
+        "plusCode": "Q96X+4WX",
+        "category": "auditorium",
+        "accuracy": "verified-point"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.39991,
+          23.76042
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "shaheed-aziz-hall",
+        "name": "Shaheed Aziz Hall",
+        "plusCode": "QC53+R99",
+        "category": "hall",
+        "accuracy": "verified-point"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.403484,
+          23.759538
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "dpi-jame-mosque-ref",
+        "name": "Adjacent Context: DPI Jame Mosque",
+        "plusCode": "QC62+4P4",
+        "category": "monument",
+        "accuracy": "verified-point"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.401828,
+          23.760263
+        ]
+      }
+    }
+  ]
+}

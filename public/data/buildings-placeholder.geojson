@@ -1,0 +1,270 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "name": "BUTEX Placeholder Massing Plinths",
+    "accuracy": "placeholder-massing",
+    "warning": "Octagonal anchor plinths only — NOT real architectural footprints or verified heights."
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "main-gate",
+        "name": "BUTEX Main Gate",
+        "height": 7,
+        "isPlaceholder": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              90.399922,
+              23.760387
+            ],
+            [
+              90.399885,
+              23.760421
+            ],
+            [
+              90.399833,
+              23.760421
+            ],
+            [
+              90.399796,
+              23.760387
+            ],
+            [
+              90.399796,
+              23.760339
+            ],
+            [
+              90.399833,
+              23.760305
+            ],
+            [
+              90.399885,
+              23.760305
+            ],
+            [
+              90.399922,
+              23.760339
+            ],
+            [
+              90.399922,
+              23.760387
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "central-library",
+        "name": "BUTEX Central Library",
+        "height": 14,
+        "isPlaceholder": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              90.400611,
+              23.760861
+            ],
+            [
+              90.400537,
+              23.760929
+            ],
+            [
+              90.400431,
+              23.760929
+            ],
+            [
+              90.400357,
+              23.760861
+            ],
+            [
+              90.400357,
+              23.760765
+            ],
+            [
+              90.400431,
+              23.760697
+            ],
+            [
+              90.400537,
+              23.760697
+            ],
+            [
+              90.400611,
+              23.760765
+            ],
+            [
+              90.400611,
+              23.760861
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "academic-hub",
+        "name": "Academic & Club Complex Anchor",
+        "height": 20,
+        "isPlaceholder": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              90.400951,
+              23.760746
+            ],
+            [
+              90.400861,
+              23.760829
+            ],
+            [
+              90.400733,
+              23.760829
+            ],
+            [
+              90.400643,
+              23.760746
+            ],
+            [
+              90.400643,
+              23.76063
+            ],
+            [
+              90.400733,
+              23.760547
+            ],
+            [
+              90.400861,
+              23.760547
+            ],
+            [
+              90.400951,
+              23.76063
+            ],
+            [
+              90.400951,
+              23.760746
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "butex-auditorium",
+        "name": "BUTEX Auditorium",
+        "height": 12,
+        "isPlaceholder": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              90.40001,
+              23.760458
+            ],
+            [
+              90.399951,
+              23.760511
+            ],
+            [
+              90.399869,
+              23.760511
+            ],
+            [
+              90.39981,
+              23.760458
+            ],
+            [
+              90.39981,
+              23.760382
+            ],
+            [
+              90.399869,
+              23.760329
+            ],
+            [
+              90.399951,
+              23.760329
+            ],
+            [
+              90.40001,
+              23.760382
+            ],
+            [
+              90.40001,
+              23.760458
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "shaheed-aziz-hall",
+        "name": "Shaheed Aziz Hall",
+        "height": 15,
+        "isPlaceholder": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              90.403647,
+              23.7596
+            ],
+            [
+              90.403552,
+              23.759687
+            ],
+            [
+              90.403416,
+              23.759687
+            ],
+            [
+              90.403321,
+              23.7596
+            ],
+            [
+              90.403321,
+              23.759476
+            ],
+            [
+              90.403416,
+              23.759389
+            ],
+            [
+              90.403552,
+              23.759389
+            ],
+            [
+              90.403647,
+              23.759476
+            ],
+            [
+              90.403647,
+              23.7596
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

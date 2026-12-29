@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-bengali: var(--font-noto-sans-bengali), "Noto Sans Bengali", sans-serif;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: #0e171a;
+  color: #f4f1e9;
+}
+
+.font-bengali {
+  font-family: var(--font-noto-sans-bengali), "Noto Sans Bengali", sans-serif;
+}
+
+.maplibregl-canvas {
+  outline: none;
+}
+
+.butex-marker-btn:hover {
+  transform: scale(1.06) !important;
+  z-index: 20;
+}
+
+.butex-marker-btn:focus-visible {
+  outline: 2px solid #c77a46;
+  outline-offset: 2px;
+}
+
+/* Subtle refined scrollbars inside floating glass panels */
+aside::-webkit-scrollbar,
+section::-webkit-scrollbar,
+div::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+aside::-webkit-scrollbar-thumb,
+section::-webkit-scrollbar-thumb,
+div::-webkit-scrollbar-thumb {
+  background: rgba(140, 152, 152, 0.35);
+  border-radius: 999px;
+}
+
+aside::-webkit-scrollbar-track,
+section::-webkit-scrollbar-track,
+div::-webkit-scrollbar-track {
+  background: transparent;
+}

@@ -1,0 +1,46 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "name": "BUTEX Main Campus Approximate Envelope",
+    "accuracy": "approximate-boundary",
+    "note": "Derived from verified Main Gate (Q96X+4WX), Library (QC62+85H), Business Club (QC62+78F), Wikipedia center (23.7604N, 90.4001E), and adjacent DPI Jame Mosque (QC62+4P4). Run npm run sync:osm to replace with OpenStreetMap parcel polygon."
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "butex-approx-envelope",
+        "name": "BUTEX Main Campus (Approximate Envelope)",
+        "accuracy": "approximate-boundary",
+        "areaNote": "11.57–11.67 acres (Wikipedia vs butex.edu.bd)"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              90.39972,
+              23.75955
+            ],
+            [
+              90.40148,
+              23.75955
+            ],
+            [
+              90.40152,
+              23.76145
+            ],
+            [
+              90.39976,
+              23.76145
+            ],
+            [
+              90.39972,
+              23.75955
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

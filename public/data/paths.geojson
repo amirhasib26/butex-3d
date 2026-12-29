@@ -1,0 +1,114 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "name": "BUTEX Conceptual Corridors",
+    "accuracy": "approximate",
+    "note": "Schematic corridors linking verified Plus Code anchors; replaced by OpenStreetMap paths on sync."
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Shaheed Tajuddin Ahmed Ave (Context)",
+        "kind": "arterial",
+        "accuracy": "approximate"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            90.39962,
+            23.7589
+          ],
+          [
+            90.39968,
+            23.76036
+          ],
+          [
+            90.39972,
+            23.7621
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Main Spine (Approx.)",
+        "kind": "walkway",
+        "accuracy": "approximate"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            90.399859,
+            23.760363
+          ],
+          [
+            90.40028,
+            23.76048
+          ],
+          [
+            90.400797,
+            23.760688
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Library Link (Approx.)",
+        "kind": "walkway",
+        "accuracy": "approximate"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            90.40028,
+            23.76048
+          ],
+          [
+            90.400484,
+            23.760813
+          ],
+          [
+            90.400797,
+            23.760688
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Aziz Hall Approach (Approx.)",
+        "kind": "avenue",
+        "accuracy": "approximate"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            90.400797,
+            23.760688
+          ],
+          [
+            90.40148,
+            23.7602
+          ],
+          [
+            90.40235,
+            23.75985
+          ],
+          [
+            90.403484,
+            23.759538
+          ]
+        ]
+      }
+    }
+  ]
+}
