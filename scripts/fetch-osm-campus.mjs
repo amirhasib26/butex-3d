@@ -15,7 +15,7 @@ const CENTER = { lat: 23.7604, lng: 90.4001 };
 const BBOX = [
   (CENTER.lat - 0.0028).toFixed(5),
   (CENTER.lng - 0.0046).toFixed(5),
-  (CENTER.lat + 0.0028).toFixed(5),
+  (CENTER.lat + 0.0038).toFixed(5),
   (CENTER.lng + 0.0046).toFixed(5),
 ].join(",");
 

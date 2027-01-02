@@ -94,7 +94,7 @@ export const CAMPUS_LANDMARKS: CampusLandmark[] = [
     geometryAccuracy: "verified-point",
     coordinateSource: "Decoded Open Location Code Q96X+4WX (7MMGQ96X+4WX) from Google place record",
     placeholderHeightMeters: 7,
-    placeholderNote: "Translucent gateway beacon only — not an architectural elevation model.",
+    placeholderNote: "Provisional gateway form; its real design has not been modelled.",
     summary:
       "Primary western entrance to Bangladesh University of Textiles along Shaheed Tajuddin Ahmed Avenue in Tejgaon Industrial Area.",
     details: [
@@ -131,7 +131,7 @@ export const CAMPUS_LANDMARKS: CampusLandmark[] = [
     geometryAccuracy: "verified-point",
     coordinateSource: "Decoded Open Location Code QC62+85H (7MMGQC62+85H) from Google place record",
     placeholderHeightMeters: 14,
-    placeholderNote: "Floor count & building height are not officially published. Translucent volume indicates verified anchor point only.",
+    placeholderNote: "Floor count & building height are not officially published. The 3D model is a provisional estimate around the verified anchor point.",
     summary:
       "University library and digital e-Zone providing on-campus network access to major international scientific and textile engineering journal databases.",
     details: [
@@ -284,11 +284,11 @@ export const CAMPUS_LANDMARKS: CampusLandmark[] = [
     shortName: "Osmani Hall",
     nameBn: "জি. এম. এ. জি. ওসমানী হল",
     category: "hall",
-    coordinates: null,
+    coordinates: [90.40345, 23.76361],
     address: "Tejgaon I/A, Dhaka-1208 — ~750 m from main campus, opposite MH Samorita Hospital & Medical College (117 Love Road)",
-    geometryAccuracy: "pending-verification",
+    geometryAccuracy: "approximate-point",
     officialFloors: 4,
-    coordinateSource: "Official site lists distance (750 m) & landmark (opposite MH Samorita Hospital, 117 Love Road); exact GPS polygon pending OSM sync",
+    coordinateSource: "Approximate: third-party directory listing (WorldPlaces, 'Osmani Hall, BUTex.'). Not surveyed or confirmed by BUTEX.",
     established: "1950 (refurbished 1999)",
     summary:
       "Historic male undergraduate residential hall featuring the largest playground among BUTEX premises, named after General Muhammad Ataul Gani Osmani.",
@@ -311,6 +311,8 @@ export const CAMPUS_LANDMARKS: CampusLandmark[] = [
         sourcePageUrl: "https://commons.wikimedia.org/wiki/File:Osmani_hall,_BUTEX.jpg",
       },
     ],
+    modelStatus: "placeholder",
+    placeholderNote: "Provisional 3D model: footprint, colours, windows, entrance and roof are estimates, not a survey or photo match.",
   },
   {
     id: "syed-nazrul-islam-hall",
@@ -318,10 +320,10 @@ export const CAMPUS_LANDMARKS: CampusLandmark[] = [
     shortName: "Nazrul Islam Hall",
     nameBn: "সৈয়দ নজরুল ইসলাম হল",
     category: "hall",
-    coordinates: null,
+    coordinates: [90.403346, 23.763354],
     address: "117/A Love Road, Tejgaon Industrial Area, Dhaka-1208",
-    geometryAccuracy: "pending-verification",
-    coordinateSource: "Street address 117/A Love Road verified via Google place record; exact roof polygon pending OSM sync",
+    geometryAccuracy: "approximate-point",
+    coordinateSource: "Approximate: third-party directory listing (yellowpages.net, 117/A Love Road). Not surveyed or confirmed by BUTEX.",
     summary:
       "Male student residential hall located on Love Road, Tejgaon Industrial Area.",
     details: [
@@ -334,6 +336,8 @@ export const CAMPUS_LANDMARKS: CampusLandmark[] = [
     officialLinks: [
       { label: "Syed Nazrul Islam Hall Official Page", url: "https://www.butex.edu.bd/syed-nazrul-islam-hall/", kind: "official" },
     ],
+    modelStatus: "placeholder",
+    placeholderNote: "Provisional 3D model: footprint, colours, windows, entrance and roof are estimates, not a survey or photo match.",
   },
   {
     id: "sitara-begum-hall",
@@ -341,10 +345,10 @@ export const CAMPUS_LANDMARKS: CampusLandmark[] = [
     shortName: "Sitara Begum Hall",
     nameBn: "বীর প্রতীক ক্যাপ্টেন সিতারা বেগম হল",
     category: "hall",
-    coordinates: null,
+    coordinates: [90.40105, 23.7612],
     address: "92 Shaheed Tajuddin Ahmed Avenue, Tejgaon I/A, Dhaka-1208",
-    geometryAccuracy: "pending-verification",
-    coordinateSource: "Listed at official university address; exact hall footprint pending OSM sync / ground survey",
+    geometryAccuracy: "estimated-placement",
+    coordinateSource: "ESTIMATE ONLY: no published position was found. Placed in open space inside the approximate campus envelope so the hall can be explored. Do not use for wayfinding.",
     summary:
       "Female student residential hall at BUTEX (formerly listed on Wikipedia as Sheikh Hasina Hall; updated per official 2025–2026 butex.edu.bd records).",
     details: [
@@ -352,10 +356,13 @@ export const CAMPUS_LANDMARKS: CampusLandmark[] = [
       { label: "Provost", value: "Dilara Hossain (Associate Professor, H&SS)" },
       { label: "Reported Capacity", value: "164 seats (Wikipedia; confirm with Provost office)" },
       { label: "Former Name", value: "Sheikh Hasina Hall" },
+      { label: "Map Position", value: "Estimated, not confirmed" },
     ],
     officialLinks: [
       { label: "Sitara Begum Hall Official Page", url: "https://www.butex.edu.bd/bir-protik-captain-sitara-begum-hall/", kind: "official" },
     ],
+    modelStatus: "placeholder",
+    placeholderNote: "Provisional 3D model: footprint, colours, windows, entrance and roof are estimates, not a survey or photo match.",
   },
   {
     id: "central-playground",

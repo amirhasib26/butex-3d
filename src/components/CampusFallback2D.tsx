@@ -19,6 +19,7 @@ interface CampusFallback2DProps {
   activeRoute: RouteResult | null;
   lighting: LightingMode;
   reason?: string;
+  showLabels: boolean;
 }
 
 /**
@@ -34,16 +35,17 @@ export function CampusFallback2D({
   activeRoute,
   lighting,
   reason,
+  showLabels,
 }: CampusFallback2DProps) {
   const dark = lighting === "night";
 
-  // Bounds cover Main Campus + Shaheed Aziz Hall + DPI Jame Mosque ref
+  // Bounds cover the main campus and all four halls, at equal x/y scale
   const bounds = useMemo(() => {
     return {
-      minLng: 90.39925,
-      maxLng: 90.40395,
-      minLat: 23.7591,
-      maxLat: 23.7618,
+      minLng: 90.3971,
+      maxLng: 90.40684,
+      minLat: 23.759,
+      maxLat: 23.7647,
     };
   }, []);
 
@@ -251,6 +253,7 @@ export function CampusFallback2D({
                 stroke={dark ? "#0e171a" : "#faf8f2"}
                 strokeWidth="2.5"
               />
+              {(showLabels || selected) && (
               <text
                 y={-14}
                 textAnchor="middle"
@@ -258,8 +261,9 @@ export function CampusFallback2D({
                 fontWeight={selected ? "700" : "600"}
                 fill={dark ? "#f4f1e9" : "#162226"}
               >
-                {lm.shortName}
+                {(lm.geometryAccuracy === "estimated-placement" || lm.geometryAccuracy === "approximate-point" ? "≈ " : "") + lm.shortName}
               </text>
+              )}
             </g>
           );
         })}

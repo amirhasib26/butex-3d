@@ -16,6 +16,8 @@ export type FacilityCategory =
 
 export type GeometryAccuracy =
   | "verified-point"
+  | "approximate-point"
+  | "estimated-placement"
   | "osm-footprint"
   | "approximate-boundary"
   | "placeholder-massing"

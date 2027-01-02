@@ -14,6 +14,9 @@ import type {
 } from "@/lib/types";
 import { BUTEX_CENTER, CATEGORY_META } from "@/data/campus-data";
 import { CAMPUS_MODEL_SLOTS } from "@/data/model-registry";
+import { getFocusPoint, BUILDING_SPECS, offsetLngLat } from "@/data/building-specs";
+import { footprintBounds } from "@/lib/architecture";
+import { withBasePath } from "@/lib/assets";
 import { buildBaseStyle } from "@/data/map-styles";
 import { buildDraftingGridGeoJSON } from "@/lib/geo";
 import {
@@ -46,6 +49,7 @@ interface CampusMap3DProps {
   activeRoute: RouteResult | null;
   cameraAction: MapCameraAction | null;
   isOrbiting: boolean;
+  showLabels: boolean;
   onOrbitChange: (orbiting: boolean) => void;
   onTelemetry: (t: CameraTelemetry) => void;
   onReady: () => void;
@@ -60,7 +64,9 @@ function getThemeColors(basemap: BasemapMode, lighting: LightingMode) {
     dark,
     gridMinor: dark ? "rgba(180, 210, 212, 0.08)" : "rgba(40, 65, 70, 0.08)",
     gridMajor: dark ? "rgba(199, 122, 70, 0.16)" : "rgba(40, 92, 96, 0.16)",
-    boundaryFill: dark ? "rgba(78, 176, 181, 0.11)" : "rgba(40, 92, 96, 0.08)",
+    boundaryFill:
+      basemap === "satellite" ? "rgba(78, 176, 181, 0.08)" : dark ? "rgba(74, 112, 78, 0.34)" : "rgba(122, 160, 100, 0.36)",
+    paving: dark ? "#39464a" : "#c9c4b8",
     boundaryLine: dark ? "#4eb0b5" : "#285c60",
     roadArterial: dark ? "rgba(218, 224, 220, 0.42)" : "rgba(62, 74, 77, 0.42)",
     roadWalkway: dark ? "rgba(130, 185, 188, 0.45)" : "rgba(40, 92, 96, 0.4)",
@@ -68,6 +74,42 @@ function getThemeColors(basemap: BasemapMode, lighting: LightingMode) {
     placeholderFill: dark ? "#315359" : "#7d999b",
     routeGlow: dark ? "rgba(232, 162, 111, 0.34)" : "rgba(199, 122, 70, 0.28)",
     routeLine: dark ? "#e8a26f" : "#b8622a",
+  };
+}
+
+/**
+ * Splits building features into extrusions (no 3D model there) and outlines
+ * (a model stands there; keep the source footprint visible for comparison).
+ */
+function splitBuildings(geoData: CampusGeoData) {
+  const boxes = BUILDING_SPECS.flatMap((spec) => {
+    const slot = CAMPUS_MODEL_SLOTS.find((s) => s.landmarkId === spec.id);
+    if (!slot) return [];
+    const f = footprintBounds(spec);
+    const c = getFocusPoint(spec.id, slot.originLngLat);
+    return [[offsetLngLat(c, f.minX, -f.maxZ), offsetLngLat(c, f.maxX, -f.minZ)] as const];
+  });
+  const covered: typeof geoData.buildings.features = [];
+  const open: typeof geoData.buildings.features = [];
+  for (const feature of geoData.buildings.features) {
+    if (BUILDING_SPECS.some((s) => s.id === feature.properties?.id)) continue;
+    const ring = (
+      feature.geometry.type === "Polygon"
+        ? feature.geometry.coordinates[0]
+        : feature.geometry.coordinates[0][0]
+    ) as [number, number][];
+    const lngs = ring.map((p) => p[0]);
+    const lats = ring.map((p) => p[1]);
+    const overlaps = boxes.some(
+      ([sw, ne]) =>
+        Math.min(...lngs) < ne[0] && Math.max(...lngs) > sw[0] &&
+        Math.min(...lats) < ne[1] && Math.max(...lats) > sw[1]
+    );
+    (overlaps ? covered : open).push(feature);
+  }
+  return {
+    open: { type: "FeatureCollection" as const, features: open },
+    covered: { type: "FeatureCollection" as const, features: covered },
   };
 }
 
@@ -91,7 +133,10 @@ function attachCampusOverlayLayers(
     map.addSource("campus-paths", { type: "geojson", data: geoData.paths });
   }
   if (!map.getSource("campus-buildings")) {
-    map.addSource("campus-buildings", { type: "geojson", data: geoData.buildings });
+    map.addSource("campus-buildings", { type: "geojson", data: splitBuildings(geoData).open });
+  }
+  if (!map.getSource("covered-footprints")) {
+    map.addSource("covered-footprints", { type: "geojson", data: splitBuildings(geoData).covered });
   }
   if (!map.getSource("campus-route")) {
     map.addSource("campus-route", {
@@ -149,6 +194,30 @@ function attachCampusOverlayLayers(
         "line-color": colors.boundaryLine,
         "line-width": 2.2,
         "line-dasharray": [4, 2.5],
+      },
+    });
+  }
+
+  if (!map.getLayer("covered-footprints-outline")) {
+    map.addLayer({
+      id: "covered-footprints-outline",
+      type: "line",
+      source: "covered-footprints",
+      paint: { "line-color": colors.boundaryLine, "line-width": 1.5 },
+    });
+  }
+
+  // Paved casing under roads and walkways
+  if (!map.getLayer("campus-paths-casing")) {
+    map.addLayer({
+      id: "campus-paths-casing",
+      type: "line",
+      source: "campus-paths",
+      layout: { "line-cap": "round", "line-join": "round" },
+      paint: {
+        "line-color": colors.paving,
+        "line-opacity": basemap === "satellite" ? 0.25 : 1,
+        "line-width": ["interpolate", ["exponential", 2], ["zoom"], 15, 3, 20, 70],
       },
     });
   }
@@ -229,7 +298,7 @@ function attachCampusOverlayLayers(
     });
   }
 
-  // Custom Three.js layer (Blender GLB slots + architectural reference beacons)
+  // Custom Three.js layer (Blender GLB slots + procedural building models)
   if (!map.getLayer(threeController.layer.id)) {
     map.addLayer(threeController.layer);
   }
@@ -245,6 +314,7 @@ export function CampusMap3D({
   activeRoute,
   cameraAction,
   isOrbiting,
+  showLabels,
   onOrbitChange,
   onTelemetry,
   onReady,
@@ -300,11 +370,22 @@ export function CampusMap3D({
       return;
     }
 
+    const geo = geoDataRef.current;
     const threeController = createThreeCampusController(
       CAMPUS_MODEL_SLOTS,
-      lightingRef.current
+      {
+        boundary:
+          geo.boundary.features[0]?.geometry.type === "Polygon"
+            ? (geo.boundary.features[0].geometry.coordinates[0] as [number, number][])
+            : [],
+        paths: geo.paths.features.map((f) => f.geometry.coordinates as [number, number][]),
+      },
+      lightingRef.current,
+      basemapRef.current
     );
     threeRef.current = threeController;
+
+    maplibregl.setWorkerUrl(withBasePath("/maplibre/maplibre-gl-worker.mjs"));
 
     let map: maplibregl.Map;
     try {
@@ -317,6 +398,7 @@ export function CampusMap3D({
         bearing: -22,
         maxZoom: 20.5,
         minZoom: 14,
+        maxPitch: 72,
         attributionControl: false,
       });
     } catch {
@@ -371,21 +453,25 @@ export function CampusMap3D({
       emitTelemetry();
       markReady();
 
-      map.on("click", "campus-buildings-extrusion", (e: MapMouseEvent) => {
-        const feat = map.queryRenderedFeatures(e.point, {
-          layers: ["campus-buildings-extrusion"],
-        })[0];
-        const id = feat?.properties?.id;
-        if (typeof id === "string" && !id.startsWith("osm-building-")) {
-          onSelectRef.current(id);
-        }
+      map.on("click", (e: MapMouseEvent) => {
+        const picked = threeController.pick(e.point);
+        if (picked) onSelectRef.current(picked);
       });
+      map.on("mousemove", (e: MapMouseEvent) => {
+        map.getCanvas().style.cursor = threeController.pick(e.point) ? "pointer" : "";
+      });
+    });
 
-      map.on("mouseenter", "campus-buildings-extrusion", () => {
-        map.getCanvas().style.cursor = "pointer";
-      });
-      map.on("mouseleave", "campus-buildings-extrusion", () => {
-        map.getCanvas().style.cursor = "";
+    // Keep each label just above its roof as the camera moves
+    map.on("render", () => {
+      markersRef.current.forEach((marker, id) => {
+        const roof = threeController.roofScreenPoint(id);
+        if (!roof) return;
+        const ground = map.project(marker.getLngLat());
+        const dx = Math.round(roof.x - ground.x);
+        const dy = Math.round(roof.y - ground.y);
+        const current = marker.getOffset();
+        if (current.x !== dx || current.y !== dy) marker.setOffset([dx, dy]);
       });
     });
 
@@ -403,6 +489,7 @@ export function CampusMap3D({
       routeMarkersRef.current.forEach((m) => m.remove());
       routeMarkersRef.current = [];
       map.remove();
+      threeController.dispose();
       mapRef.current = null;
       threeRef.current = null;
     };
@@ -423,6 +510,7 @@ export function CampusMap3D({
     }
 
     threeController.setLighting(lighting);
+    threeController.setBasemap(basemap);
     setTilesOfflineHint(false);
 
     const onStyleLoad = () => {
@@ -443,14 +531,14 @@ export function CampusMap3D({
   // Keep GeoJSON sources synced when OSM live footprints arrive
   useEffect(() => {
     const map = mapRef.current;
-    if (!map || !map.isStyleLoaded()) return;
+    if (!map || !map.getSource("campus-buildings")) return;
 
     (map.getSource("campus-boundary") as GeoJSONSource | undefined)?.setData(
       geoData.boundary
     );
-    (map.getSource("campus-buildings") as GeoJSONSource | undefined)?.setData(
-      geoData.buildings
-    );
+    const split = splitBuildings(geoData);
+    (map.getSource("campus-buildings") as GeoJSONSource | undefined)?.setData(split.open);
+    (map.getSource("covered-footprints") as GeoJSONSource | undefined)?.setData(split.covered);
     (map.getSource("campus-paths") as GeoJSONSource | undefined)?.setData(
       geoData.paths
     );
@@ -481,13 +569,14 @@ export function CampusMap3D({
       el.type = "button";
       el.setAttribute("aria-label", `Inspect ${lm.name}`);
       el.className = "butex-marker-btn";
+      const estimated = lm.geometryAccuracy === "estimated-placement" || lm.geometryAccuracy === "approximate-point";
       el.style.cssText = `
         display: flex;
         align-items: center;
         gap: 6px;
         padding: ${isSelected ? "5px 10px 5px 7px" : "4px 8px 4px 6px"};
         border-radius: 999px;
-        border: 1px solid ${isSelected ? "#e8a26f" : dark ? "rgba(244,241,233,0.22)" : "rgba(22,34,38,0.16)"};
+        border: 1px ${estimated ? "dashed" : "solid"} ${isSelected ? "#3b9dff" : dark ? "rgba(244,241,233,0.22)" : "rgba(22,34,38,0.16)"};
         background: ${isSelected ? "#142126" : dark ? "rgba(15,26,30,0.86)" : "rgba(250,248,242,0.92)"};
         color: ${isSelected ? "#f4f1e9" : dark ? "#eef2ef" : "#162226"};
         font-size: 11px;
@@ -497,8 +586,7 @@ export function CampusMap3D({
         cursor: pointer;
         box-shadow: ${isSelected ? "0 8px 24px rgba(0,0,0,0.34)" : "0 4px 12px rgba(0,0,0,0.18)"};
         backdrop-filter: blur(8px);
-        transition: transform 140ms ease, border-color 140ms ease;
-        transform: ${isSelected ? "scale(1.06)" : "scale(1)"};
+        transition: border-color 140ms ease;
       `;
 
       const dot = document.createElement("span");
@@ -507,12 +595,24 @@ export function CampusMap3D({
         height: 8px;
         border-radius: 50%;
         flex-shrink: 0;
-        background: ${isSelected ? "#c77a46" : dotColor};
-        box-shadow: 0 0 0 2px ${isSelected ? "rgba(199,122,70,0.3)" : "transparent"};
+        background: ${isSelected ? "#3b9dff" : dotColor};
+        box-shadow: 0 0 0 2px ${isSelected ? "rgba(59,157,255,0.35)" : "transparent"};
       `;
 
       const label = document.createElement("span");
-      label.textContent = lm.shortName;
+      label.textContent = (estimated ? "≈ " : "") + lm.shortName;
+      if (lm.category === "hall") {
+        // Distinct residential-hall marker: square "H" badge instead of a dot
+        dot.textContent = "H";
+        dot.style.width = dot.style.height = "14px";
+        dot.style.borderRadius = "4px";
+        dot.style.color = "#fff";
+        dot.style.fontSize = "9px";
+        dot.style.fontWeight = "700";
+        dot.style.display = "grid";
+        dot.style.placeItems = "center";
+      }
+      el.style.display = showLabels || isSelected ? "flex" : "none";
 
       el.appendChild(dot);
       el.appendChild(label);
@@ -531,7 +631,8 @@ export function CampusMap3D({
 
       markersRef.current.set(lm.id, marker);
     }
-  }, [landmarks, selectedLandmarkId, lighting, basemap]);
+    map.triggerRepaint();
+  }, [landmarks, selectedLandmarkId, lighting, basemap, showLabels]);
 
   // Update active route geometry + origin/destination badges
   useEffect(() => {
@@ -615,8 +716,10 @@ export function CampusMap3D({
       map.flyTo({
         center: cameraAction.coordinates,
         zoom: cameraAction.zoom ?? 18.2,
+        // Keep the building clear of the details panel
+        offset: window.innerWidth >= 640 ? [-180, 20] : [0, -window.innerHeight * 0.16],
         pitch: cameraAction.pitch ?? 54,
-        duration: 950,
+        duration: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1400,
         essential: true,
       });
     } else if (cameraAction.type === "zoomIn") {

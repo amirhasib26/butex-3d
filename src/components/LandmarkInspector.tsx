@@ -17,6 +17,7 @@ import type {
   LightingMode,
 } from "@/lib/types";
 import { CATEGORY_META } from "@/data/campus-data";
+import { getBuildingSpec } from "@/data/building-specs";
 import { formatCoord } from "@/lib/geo";
 
 interface LandmarkInspectorProps {
@@ -34,6 +35,8 @@ const ACCURACY_LABELS: Record<
   { label: string; isVerified: boolean }
 > = {
   "verified-point": { label: "Verified Coordinate Anchor", isVerified: true },
+  "approximate-point": { label: "Approximate Position", isVerified: false },
+  "estimated-placement": { label: "Estimated Placement, Not Confirmed", isVerified: false },
   "osm-footprint": { label: "OpenStreetMap Footprint", isVerified: true },
   "glb-model": { label: "Verified Blender GLB Model", isVerified: true },
   "approximate-boundary": { label: "Approximate Envelope", isVerified: false },
@@ -69,7 +72,7 @@ export function LandmarkInspector({
     <aside
       id="landmark-inspector-panel"
       aria-label={`Details for ${landmark.name}`}
-      className={`fixed inset-x-3 bottom-14 z-30 flex max-h-[62dvh] flex-col overflow-hidden rounded-2xl border backdrop-blur-lg sm:inset-x-auto sm:bottom-auto sm:right-4 sm:top-20 sm:max-h-[calc(100dvh-7.5rem)] sm:w-[376px] ${surface}`}
+      className={`fixed inset-x-3 bottom-14 z-30 flex max-h-[48dvh] flex-col overflow-hidden rounded-2xl border backdrop-blur-lg sm:inset-x-auto sm:bottom-auto sm:right-4 sm:top-20 sm:max-h-[calc(100dvh-7.5rem)] sm:w-[376px] ${surface}`}
     >
       {/* Header */}
       <div className="flex items-start justify-between gap-3 border-b border-current/10 px-4 py-3.5">
@@ -90,7 +93,7 @@ export function LandmarkInspector({
                     : "bg-amber-700/10 text-amber-900"
                 }`}
               >
-                Placeholder 3D
+                Provisional 3D
               </span>
             )}
           </div>
@@ -184,6 +187,13 @@ export function LandmarkInspector({
           <p className={`rounded-xl border px-3 py-2 text-[11px] ${subtleBox} ${muted}`}>
             <strong className="font-semibold text-current">3D Geometry Note:</strong>{" "}
             {landmark.placeholderNote}
+          </p>
+        )}
+
+        {getBuildingSpec(landmark.id) && (
+          <p className={`rounded-xl border px-3 py-2 text-[11px] ${subtleBox} ${muted}`}>
+            <strong className="font-semibold text-current">Modelled floors:</strong>{" "}
+            {getBuildingSpec(landmark.id)!.floorsNote}
           </p>
         )}
 

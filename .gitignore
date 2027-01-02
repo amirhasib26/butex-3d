@@ -10,6 +10,9 @@
 !.yarn/releases
 !.yarn/versions
 
+# copied from node_modules before dev/build
+/public/maplibre/
+
 # testing
 /coverage
 

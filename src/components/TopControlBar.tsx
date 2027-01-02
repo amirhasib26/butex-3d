@@ -170,6 +170,8 @@ export function TopControlBar({
               type="text"
               value={query}
               onFocus={() => setSearchFocused(true)}
+              onClick={() => setSearchFocused(true)}
+              onInput={() => setSearchFocused(true)}
               onBlur={() => setTimeout(() => setSearchFocused(false), 160)}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search halls, DCE, library, বাংলা..."

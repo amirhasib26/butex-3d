@@ -4,6 +4,8 @@ import {
   Box,
   Compass,
   Crosshair,
+  Maximize,
+  Tag,
   Minus,
   Pause,
   Play,
@@ -25,6 +27,8 @@ interface CameraControlsProps {
   onRecenter: () => void;
   onToggleOrbit: () => void;
   onOpenAttribution: () => void;
+  showLabels: boolean;
+  onToggleLabels: () => void;
 }
 
 export function CameraControls({
@@ -40,6 +44,8 @@ export function CameraControls({
   onRecenter,
   onToggleOrbit,
   onOpenAttribution,
+  showLabels,
+  onToggleLabels,
 }: CameraControlsProps) {
   const dark = lighting === "night" || basemap === "satellite";
   const glass = dark
@@ -47,6 +53,13 @@ export function CameraControls({
     : "border-[#162226]/12 bg-[#faf8f2]/88 text-[#162226] shadow-[0_8px_24px_rgba(22,34,38,0.12)]";
   const hover = dark ? "hover:bg-white/10" : "hover:bg-[#162226]/6";
   const muted = dark ? "text-[#f4f1e9]/62" : "text-[#162226]/62";
+
+  const toggleFullscreen = () => {
+    // Not available on iPhone Safari; the optional call makes it a no-op there
+    if (document.fullscreenElement) void document.exitFullscreen();
+    else void document.documentElement.requestFullscreen?.().catch(() => {});
+  };
+  const button = `flex h-8 w-8 items-center justify-center rounded-xl transition-colors`;
 
   return (
     <>
@@ -75,11 +88,32 @@ export function CameraControls({
       </div>
 
       {/* Bottom-Right Camera Stack (3D view) */}
-      {viewDimension === "3d" && (
         <div
-          aria-label="3D camera controls"
+          aria-label="Map controls"
           className={`fixed bottom-3 right-3 z-20 flex flex-col gap-1 rounded-2xl border p-1.5 backdrop-blur-md sm:bottom-4 sm:right-4 ${glass}`}
         >
+        <button
+          type="button"
+          onClick={onToggleLabels}
+          aria-pressed={showLabels}
+          aria-label="Show or hide building labels"
+          title="Show or hide building labels"
+          className={`${button} ${showLabels ? "text-[#3b9dff]" : ""} ${hover}`}
+        >
+          <Tag className="h-4 w-4" />
+        </button>
+        <button
+          type="button"
+          onClick={toggleFullscreen}
+          aria-label="Toggle full screen"
+          title="Toggle full screen"
+          className={`${button} ${hover}`}
+        >
+          <Maximize className="h-4 w-4" />
+        </button>
+          {viewDimension === "3d" && (
+          <>
+          <div className={`my-0.5 h-px ${dark ? "bg-white/12" : "bg-[#162226]/12"}`} />
           <button
             type="button"
             onClick={onZoomIn}
@@ -141,8 +175,9 @@ export function CameraControls({
               <Play className="h-3.5 w-3.5" />
             )}
           </button>
+          </>
+          )}
         </div>
-      )}
     </>
   );
 }

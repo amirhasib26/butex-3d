@@ -14,14 +14,15 @@ BUTEX 3D strictly separates **verified facts/coordinates** from **approximate pr
 | Shaheed Aziz Hall | `23.759538, 90.403484` | Verified Point | Decoded Google Plus Code `QC53+R99` (Latif Hostel Road) |
 | DPI Jame Mosque (Context) | `23.760263, 90.401828` | Verified Point | Decoded Google Plus Code `QC62+4P4` (confirms east boundary) |
 | Medical Center | Unpinned (`null`) | Pending Verification | Officially stated as ground floor of Academic Building near main entrance |
-| G. M. A. G. Osmani Hall | Unpinned (`null`) | Pending Verification | Officially stated as ~750 m from campus opposite MH Samorita Hospital (117 Love Rd); 4 stories, 74 rooms, 296 seats, 2.975 acres |
-| Syed Nazrul Islam Hall | Unpinned (`null`) | Pending Verification | Street address `117/A Love Road, Tejgaon, Dhaka` |
-| Bir Protik Captain Sitara Begum Hall | Unpinned (`null`) | Pending Verification | Listed under 92 Shaheed Tajuddin Ahmed Ave; formerly Sheikh Hasina Hall |
+| G. M. A. G. Osmani Hall | `23.763610, 90.403450` | **Approximate** | Third-party directory listing ([WorldPlaces](https://bangladesh.worldplaces.me/places-in-dhaka/40021129-osmani-hall-butex.html)); 4 storeys officially stated |
+| Syed Nazrul Islam Hall | `23.763354, 90.403346` | **Approximate** | Third-party directory listing ([yellowpages.net](https://www.yellowpages.net/phone-880-29114260-student-dormitory-Dhaka-BDEN260414.html)) |
+| Bir Protik Captain Sitara Begum Hall | `23.761200, 90.401050` | **Estimate only** | No published position found; placed inside the approximate envelope |
 | Central Playground | Unpinned (`null`) | Pending Verification | Wikipedia confirms centrally located open field; polygon pending OSM sync |
 
 ### Approximate Prototype Elements
 - **Campus Boundary (`public/data/campus-boundary.geojson`)**: Schematic rectangular envelope (~11.6 acres) west of Dhaka Polytechnic Institute Jame Mosque (`90.401828° E`) and east of Shaheed Tajuddin Ahmed Avenue (`90.3997° E`). Replaced automatically by real OSM polygon when `OSM Sync` or `npm run sync:osm` is run.
-- **Placeholder Massing (`public/data/buildings-placeholder.geojson`)**: Translucent octagonal beacons plotted *only* at verified anchor points. Heights are visual indicators only and are explicitly marked unverified.
+- **Building models (`src/data/building-specs.ts`)**: Procedural and provisional. Footprints, floor counts (except Osmani Hall), colours, windows, entrances, roofs and orientation are estimates, not taken from photographs, drawings or a survey. No balconies are modelled because no reference supports them. The auditorium model is offset from its shared Plus Code so it does not sit on the gate and path. Boundary walls are omitted as none is verified. Trees and paved aprons are illustrative.
+- **2D view plinths**: Octagonal markers at each mapped point; not footprints.
 - **Conceptual Paths (`public/data/paths.geojson`)**: Schematic routing corridors connecting verified anchors until replaced by OSM pedestrian/road data.
 
 ## 2. Official University Sources

@@ -18,7 +18,7 @@ Every push to `main` builds the static export via [`.github/workflows/deploy-pag
 ## Features
 
 - **Full-Screen Architectural 3D Viewport**: Built with **MapLibre GL JS v6** and a reusable **Three.js `CustomLayerInterface`** centered in real-world meters at BUTEX (`23.7604° N, 90.4001° E`).
-- **Progressive Blender GLB Pipeline**: Clean model slot registry ([`src/data/model-registry.ts`](src/data/model-registry.ts)) and Blender Python export script ([`scripts/blender/export_building_glb.py`](scripts/blender/export_building_glb.py)) so translucent placeholder beacons are progressively replaced with accurate surveyed `.glb` models.
+- **Provisional Architectural Models**: Parametric buildings (floors, windows, entrances, roofs, close-range detail) for all four halls and the mapped campus buildings, described in [`src/data/building-specs.ts`](src/data/building-specs.ts). These are estimates, not surveyed architecture. A Blender `.glb` registered in [`src/data/model-registry.ts`](src/data/model-registry.ts) replaces the procedural model.
 - **OpenStreetMap Live Sync**: Click **OSM Sync** in the UI (or run `npm run sync:osm`) to pull verified OpenStreetMap campus boundaries, building footprints, and pedestrian corridors directly from the Overpass API with `localStorage` caching.
 - **Search & Bilingual Campus Directory**: Press `⌘K` / `Ctrl+K` to search facilities, Bengali names, all **5 Faculties / 15 Departments** (`YE`, `FE`, `WPE`, `DCE`, `ESE`, `TME`, `AE`, `TFD`, `TEM`, `IPE`, `HSS`, `TMDM`, `PHY`, `CHEM`, `MATH`), all **4 Residential Halls** (including updated official name **Bir Protik Captain Sitara Begum Hall**), and **10 Affiliated Colleges**.
 - **Campus Wayfinding & Route Visualization**: Shortest-path Dijkstra routing across verified anchor nodes showing distance and estimated walking time.
@@ -117,7 +117,8 @@ The application works **out of the box with zero API keys** using CARTO Positron
 - [x] Verified campus anchor coordinates, official university data, 15 departments, 4 halls
 - [x] Full-screen MapLibre GL JS + Three.js custom layer prototype with translucent placeholder beacons
 - [x] Live OpenStreetMap Overpass footprint sync + 2D SVG fallback
-- [ ] Run field survey / OSM verification to pin Medical Center, Osmani Hall, Syed Nazrul Islam Hall, Sitara Begum Hall, and Central Playground polygons
+- [ ] Confirm the Osmani, Nazrul and Sitara hall positions, and pin Medical Center and Central Playground
+- [ ] Match each building model to photographs or drawings
 - [ ] Author and export Blender `.glb` models for Main Gate, Central Library, Academic Buildings, Auditorium, and Shaheed Aziz Hall (see [`docs/BLENDER_PIPELINE.md`](docs/BLENDER_PIPELINE.md))
 - [ ] Integrate upcoming 50-year campus master plan layers once officially published
 

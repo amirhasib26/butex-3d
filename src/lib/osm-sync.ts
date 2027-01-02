@@ -221,7 +221,7 @@ export async function fetchOsmCampusData(
   timeoutMs = 12000
 ): Promise<OsmCachePayload> {
   const [lng, lat] = center;
-  const padLat = 0.0026; // ~290 m N/S
+  const padLat = 0.0038; // ~420 m N/S (reaches the Love Road halls)
   const padLng = 0.0044; // ~440 m E/W (reaches Shaheed Aziz Hall)
   const bbox = `${(lat - padLat).toFixed(5)},${(lng - padLng).toFixed(5)},${(
     lat + padLat

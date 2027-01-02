@@ -9,8 +9,8 @@ import type { CampusModelSlot } from "@/lib/types";
  * 3. Set `glbUrl: "/models/<id>.glb"`, `status: "verified-glb"`, verify rotationDeg & scale,
  *    and record the survey/drawing attribution below.
  *
- * While `glbUrl` is `null`, the Three.js custom layer renders an honest, translucent
- * architectural reference beacon (NOT a fabricated building facade).
+ * While `glbUrl` is `null`, the Three.js custom layer renders the provisional
+ * procedural model described in `building-specs.ts`.
  */
 export const CAMPUS_MODEL_SLOTS: CampusModelSlot[] = [
   {
@@ -87,5 +87,57 @@ export const CAMPUS_MODEL_SLOTS: CampusModelSlot[] = [
     blenderSourceNote: "Located on Latif Hostel Road (~360 m ESE of campus center).",
     placeholderRadiusMeters: 16,
     placeholderHeightMeters: 15,
+  },
+  {
+    id: "slot-gmag-osmani-hall",
+    landmarkId: "gmag-osmani-hall",
+    name: "G. M. A. G. Osmani Hall",
+    glbUrl: null,
+    originLngLat: [90.40345, 23.76361],
+    altitudeMeters: 0,
+    rotationDeg: [0, 0, 0],
+    scale: 1,
+    status: "placeholder",
+    attribution: "Procedural provisional model (src/data/building-specs.ts)",
+    blenderSourceNote: "Confirm position and footprint before modelling.",
+  },
+  {
+    id: "slot-syed-nazrul-islam-hall",
+    landmarkId: "syed-nazrul-islam-hall",
+    name: "Syed Nazrul Islam Hall",
+    glbUrl: null,
+    originLngLat: [90.403346, 23.763354],
+    altitudeMeters: 0,
+    rotationDeg: [0, 0, 0],
+    scale: 1,
+    status: "placeholder",
+    attribution: "Procedural provisional model (src/data/building-specs.ts)",
+    blenderSourceNote: "Confirm position and footprint before modelling.",
+  },
+  {
+    id: "slot-sitara-begum-hall",
+    landmarkId: "sitara-begum-hall",
+    name: "Bir Protik Captain Sitara Begum Hall",
+    glbUrl: null,
+    originLngLat: [90.40105, 23.7612],
+    altitudeMeters: 0,
+    rotationDeg: [0, 0, 0],
+    scale: 1,
+    status: "placeholder",
+    attribution: "Procedural provisional model (src/data/building-specs.ts)",
+    blenderSourceNote: "Confirm position and footprint before modelling.",
+  },
+  {
+    id: "slot-dpi-jame-mosque-ref",
+    landmarkId: "dpi-jame-mosque-ref",
+    name: "DPI Jame Mosque (context)",
+    glbUrl: null,
+    originLngLat: [90.401828, 23.760263],
+    altitudeMeters: 0,
+    rotationDeg: [0, 0, 0],
+    scale: 1,
+    status: "placeholder",
+    attribution: "Procedural provisional model (src/data/building-specs.ts)",
+    blenderSourceNote: "Confirm position and footprint before modelling.",
   },
 ];

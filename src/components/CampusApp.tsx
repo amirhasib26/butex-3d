@@ -9,6 +9,7 @@ import {
   ROUTE_EDGES,
   ROUTE_NODES,
 } from "@/data/campus-data";
+import { getFocusPoint } from "@/data/building-specs";
 import { computeCampusRoute } from "@/lib/geo";
 import { fetchOsmCampusData, loadCachedOsmData } from "@/lib/osm-sync";
 import type {
@@ -41,6 +42,7 @@ export function CampusApp() {
   const [provenanceOpen, setProvenanceOpen] = useState(false);
   const [isOrbiting, setIsOrbiting] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
+  const [showLabels, setShowLabels] = useState(true);
 
   const [routeFromId, setRouteFromId] = useState("main-gate");
   const [routeToId, setRouteToId] = useState("academic-hub");
@@ -149,8 +151,8 @@ export function CampusApp() {
           setIsOrbiting(false);
           dispatchCamera({
             type: "flyTo",
-            coordinates: lm.coordinates,
-            zoom: 18.2,
+            coordinates: getFocusPoint(lm.id, lm.coordinates),
+            zoom: 18.6,
             pitch: 56,
           });
         }
@@ -191,6 +193,7 @@ export function CampusApp() {
           activeRoute={activeRoute}
           cameraAction={cameraAction}
           isOrbiting={isOrbiting}
+          showLabels={showLabels}
           onOrbitChange={setIsOrbiting}
           onTelemetry={setTelemetry}
           onReady={() => setIsLoading(false)}
@@ -205,6 +208,7 @@ export function CampusApp() {
           activeRoute={activeRoute}
           lighting={lighting}
           reason={fallbackReason}
+          showLabels={showLabels}
         />
       )}
 
@@ -307,7 +311,12 @@ export function CampusApp() {
           onFlyTo={(coords) => {
             setViewDimension("3d");
             setIsOrbiting(false);
-            dispatchCamera({ type: "flyTo", coordinates: coords, zoom: 18.4, pitch: 58 });
+            dispatchCamera({
+              type: "flyTo",
+              coordinates: getFocusPoint(selectedLandmark.id, coords),
+              zoom: 18.8,
+              pitch: 60,
+            });
           }}
           onNavigateTo={handleNavigateTo}
         />
@@ -340,6 +349,8 @@ export function CampusApp() {
         }}
         onToggleOrbit={() => setIsOrbiting((prev) => !prev)}
         onOpenAttribution={() => setProvenanceOpen(true)}
+        showLabels={showLabels}
+        onToggleLabels={() => setShowLabels((prev) => !prev)}
       />
 
       {/* About / Data Provenance Modal */}

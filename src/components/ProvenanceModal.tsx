@@ -130,15 +130,15 @@ export function ProvenanceModal({
               <div className="flex items-start gap-2">
                 <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#c77a46]" />
                 <div>
-                  <strong>Honest Prototype Geometry:</strong> While live OSM Sync status is{" "}
+                  <strong>Provisional 3D Models:</strong> While live OSM Sync status is{" "}
                   <span className="font-mono font-semibold">{osmSync.status}</span>
-                  {osmSync.buildingCount > 0 ? ` (${osmSync.buildingCount} footprints loaded)` : " (bundled anchor prototype active)"}, the default envelope & translucent octagonal plinths are marked as <em>approximate placeholders</em> — never fake rectangular architecture.
+                  {osmSync.buildingCount > 0 ? ` (${osmSync.buildingCount} footprints loaded)` : " (bundled anchor prototype active)"}. The campus envelope is approximate, and every building model is an <em>estimate</em> of size, colour, windows, entrance and roof. Only Osmani Hall&apos;s four storeys is officially stated. Trees are illustrative.
                 </div>
               </div>
               <div className="flex items-start gap-2">
                 <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#4eb0b5]" />
                 <div>
-                  <strong>Unpinned Facilities:</strong> Medical Center, G. M. A. G. Osmani Hall, Syed Nazrul Islam Hall, Bir Protik Captain Sitara Begum Hall, and Central Playground stay unpinned in the directory until their exact roof polygons are verified.
+                  <strong>Unconfirmed positions:</strong> Osmani and Syed Nazrul Islam Halls use approximate third-party directory listings. Sitara Begum Hall&apos;s position is an estimate only. Medical Center and Central Playground remain unpinned.
                 </div>
               </div>
             </div>
